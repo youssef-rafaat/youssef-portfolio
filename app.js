@@ -94,6 +94,15 @@
 
   /* ---------- Reveal on scroll ---------- */
   var revealables = document.querySelectorAll('.reveal, .timeline-item');
+  /* Stagger siblings so grids and lists reveal in sequence */
+  var staggerSeen = new WeakMap();
+  revealables.forEach(function (el) {
+    if (el.style.getPropertyValue('--d')) return;
+    var parent = el.parentNode;
+    var n = staggerSeen.get(parent) || 0;
+    staggerSeen.set(parent, n + 1);
+    if (n > 0) el.style.setProperty('--d', String(Math.min(n, 6)));
+  });
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
