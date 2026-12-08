@@ -29,6 +29,7 @@
   /* ---------- Header on scroll + progress ---------- */
   var header = document.getElementById('siteHeader');
   var progress = document.getElementById('progressBar');
+  var toTop = document.getElementById('toTop');
 
   function onScroll() {
     var y = window.scrollY || 0;
@@ -37,6 +38,13 @@
       var h = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
     }
+    if (toTop) toTop.classList.toggle('is-visible', y > 700);
+  }
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
